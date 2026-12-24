@@ -19,6 +19,13 @@ dict(id='hana1q',name='하나은행 1Q 퇴직연금 로보어드바이저',when=
  ('금융권 보안 기준 대응','계좌번호와 거래내역 같은 민감 정보를 다루므로, 유출을 막고 금융감독원 보안 심사를 통과해야 했습니다.',['계좌와 거래 조회를 서버 컴포넌트에서 처리해 API 토큰과 계좌번호가 브라우저로 전송되지 않도록 구성','SSO 인증과 암호화·복호화를 서버에서만 처리해 암호화 키를 클라이언트에 노출하지 않음','토큰은 HttpOnly 쿠키에 저장하고, 로그와 에러 메시지에서 민감 정보를 제외'],'금융감독원 보안 심사를 1차에 통과했고, 운영 12개월 동안 해킹 사고와 정보 유출은 0건이었습니다.','')],links=[])]
 
 import screens
+# 핵심 기술: (이름, 왜 썼는지)
+TECH={
+'hiparking':[('Redis','여러 서버가 같은 메시지를 중복 발송하지 않도록 락을 거는 데 썼습니다.'),('TCP 소켓 통신','공항 차량관제 시스템과 입출차 정보를 주고받는 데 썼습니다.'),('MySQL 검색 최적화','차량번호 뒷자리만으로도 빠르게 찾도록 저장 방식부터 바꿨습니다.')],
+'fount':[('상태 머신','9단계 계좌개설을 중단한 곳부터 이어가도록 단계를 관리합니다.'),('React 렌더링 최적화','실시간으로 바뀌는 금융 데이터에도 화면이 느려지지 않게 합니다.'),('Elastic APM','장애를 고객보다 먼저 알아채고 느린 API를 찾아냅니다.')],
+'hana1q':[('TanStack Query','한 번 받은 데이터를 다시 부르지 않고 화면을 바로 보여줍니다.'),('Next.js 서버 컴포넌트','API 토큰과 계좌번호가 브라우저로 나가지 않게 합니다.'),('Canvas 전자서명','앱 안에서 서명하고, 빈 서명은 제출 전에 걸러냅니다.')]}
+def tech(p): return '<section class="tech"><h2>핵심 기술</h2><dl>'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in TECH[p['id']])+'</dl></section>'
+def names(p): return '<ul class="names" aria-label="핵심 기술">'+''.join(f'<li>{a}</li>' for a,_ in TECH[p['id']])+'</ul>'
 # 파운트, 하나은행의 실제 캡처가 준비되면 screens.shot(...)을 이미지로 바꾸면 됩니다.
 HI='<div class="shot"><div class="pc"><img src="hiparking-pc.jpg" width="1920" height="1200" alt="김포공항 공식 주차대행 사이트의 PC 첫 화면"></div><div class="ph"><img src="hiparking-mobile.jpg" width="780" height="3700" alt="휴대폰 예약 화면"></div></div>'
 def row(cls,label,n,on,total,unit): return f'<div class="row {cls}"><p><b>{label}</b><span><b class="n">{total}</b>{unit}</span></p><div class="dots">'+''.join(f'<i{" class=on" if i<on else ""}></i>' for i in range(n))+'</div></div>'
@@ -31,12 +38,12 @@ for p in P:
     p['note']='' if p['id']=='hiparking' else NOTE
     p['pic']={'FOUNT':screens.shot(screens.fount),'HANA':screens.shot(screens.hana)}.get(p['pic'],HI)
 def res(p): return '<dl>'+''.join(f'<div><dt>{a}</dt><dd>{b+" → " if b else ""}<b>{c}</b></dd></div>' for a,b,c in p['res'])+'</dl>'
-def work(p): return f'<article class="{p["id"]}"><div class="pic" data-p="{p["id"]}">{p["pic"]}</div>{p["note"]}<div class="meta"><div><h2><a href="#{p["id"]}">{p["name"]}</a></h2><p>{p["desc"]}</p><p class="s">{p["when"]}<br>{p["stack"]}</p></div>{res(p)}</div><a class="more" href="#{p["id"]}">사례 자세히 보기</a></article>'
+def work(p): return f'<article class="{p["id"]}"><div class="pic" data-p="{p["id"]}">{p["pic"]}</div>{p["note"]}<div class="meta"><div><h2><a href="#{p["id"]}">{p["name"]}</a></h2><p>{p["desc"]}</p>{names(p)}<p class="s">{p["when"]}<br>{p["stack"]}</p></div>{res(p)}</div><a class="more" href="#{p["id"]}">사례 자세히 보기</a></article>'
 def case(i,p):
     n=P[(i+1)%len(P)]
     c=''.join(f'<section class="case"><h2>{t}</h2><div><h3>문제</h3><p>{q}</p><h3>해결</h3><ul>{"".join(f"<li>{x}</li>" for x in s)}</ul><h3>결과</h3><p class="r">{r}</p></div>{f}</section>' for t,q,s,r,f in p['cases'])
     l='<section class="case"><h2>서비스와 관련 기사</h2><div><ul>'+''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a>{" ("+w+")" if w else ""}</li>' for t,u,w in p['links'])+'</ul></div></section>' if p['links'] else ''
-    return f'<main id="{p["id"]}" class="view {p["id"]}" hidden><a class="more" href="#work">← 프로젝트 목록</a><h1 class="t">{p["name"]}</h1><div class="meta top"><div><p>{p["desc"]}</p><p class="s">{p["when"]}<br>{p["stack"]}</p></div>{res(p)}</div><div class="pic">{p["pic"]}</div>{p["note"]}{c}{l}<a class="next" href="#{n["id"]}"><span>다음 프로젝트</span>{n["name"]}</a></main>'
+    return f'<main id="{p["id"]}" class="view {p["id"]}" hidden><a class="more" href="#work">← 프로젝트 목록</a><h1 class="t">{p["name"]}</h1><div class="meta top"><div><p>{p["desc"]}</p><p class="s">{p["when"]}<br>{p["stack"]}</p></div>{res(p)}</div><div class="pic">{p["pic"]}</div>{p["note"]}{tech(p)}{c}{l}<a class="next" href="#{n["id"]}"><span>다음 프로젝트</span>{n["name"]}</a></main>'
 CSS=open('style.css',encoding='utf-8').read()
 html=f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
