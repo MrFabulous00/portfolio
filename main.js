@@ -16,14 +16,15 @@
     const swap=()=>{
       if(from) from.style.viewTransitionName='';
       was.hidden=true; next.hidden=false; now=next;
-      if(next===list&&id==='work') to.closest('article').scrollIntoView(); else scrollTo(0,0);
-      if(from) to.style.viewTransitionName='project';
+      if(next===list&&was.id==='ax'&&id!=='work') document.getElementById('axb').scrollIntoView();
+      else if(next===list&&id==='work') (to?to.closest('article'):document.getElementById('work')).scrollIntoView(); else scrollTo(0,0);
+      if(from&&to) to.style.viewTransitionName='project';
     };
-    if(!document.startViewTransition||calm.matches){swap();to.style.viewTransitionName='';return;}
+    if(!document.startViewTransition||calm.matches){swap();if(to) to.style.viewTransitionName='';return;}
     if(from) from.style.viewTransitionName='project';
     const t=document.startViewTransition(swap);
     t.ready.catch(()=>{});
-    t.finished.finally(()=>{to.style.viewTransitionName='';});
+    t.finished.finally(()=>{if(to) to.style.viewTransitionName='';});
   };
   addEventListener('hashchange',go);
   const first=views.find(v=>v.id===location.hash.slice(1));
