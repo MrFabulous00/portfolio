@@ -18,9 +18,21 @@ dict(id='hana1q',name='하나은행 1Q 퇴직연금 로보어드바이저',when=
  ('이탈해도 이어지는 비대면 계약','계약이 9단계로 복잡해 중간 이탈이 예상됐고, 전자서명의 법적 효력도 보장해야 했습니다.',['미완료 계약을 서버에 저장하고, 24시간 안에 다시 방문하면 마지막 단계부터 이어 하도록 안내','Canvas 기반 전자서명에 크기와 빈 서명 검증, 미리보기를 추가','약관 PDF를 브라우저에서 바로 보여주고, 전체 내용을 확인한 뒤 동의 버튼을 활성화'],'중단 후 재방문한 사용자의 80%가 이어하기를 선택했고, 이어하기 후 완료율은 90%였습니다.',''),
  ('금융권 보안 기준 대응','계좌번호와 거래내역 같은 민감 정보를 다루므로, 유출을 막고 금융감독원 보안 심사를 통과해야 했습니다.',['계좌와 거래 조회를 서버 컴포넌트에서 처리해 API 토큰과 계좌번호가 브라우저로 전송되지 않도록 구성','SSO 인증과 암호화·복호화를 서버에서만 처리해 암호화 키를 클라이언트에 노출하지 않음','토큰은 HttpOnly 쿠키에 저장하고, 로그와 에러 메시지에서 민감 정보를 제외'],'금융감독원 보안 심사를 1차에 통과했고, 운영 12개월 동안 해킹 사고와 정보 유출은 0건이었습니다.','')],links=[])]
 
+P+=[
+dict(id='console',name='소프트캠프 Security365 관리센터',when='2025.12 - 현재',desc='기업 관리자가 사용자, 권한, 라이선스를 관리하는 보안 서비스 관리 화면',stack='Vue 3 · Vite · Pinia · Vuetify 3 · Playwright',pic='CONSOLE',
+ res=[('프런트엔드 기반','Vue 2','Vue 3'),('제품 라이선스 호출','제품별 직접 호출','백엔드 경유'),('라이선스 자동 테스트','','97건')],
+ cases=[('쓰던 화면 그대로 Vue 3로 전환','지원이 끝난 Vue 2로 만든 서비스였습니다. 페이지 26개와 컴포넌트 217개 규모라, 전환하면서 관리자가 쓰던 화면과 동작이 달라지지 않아야 했습니다.',['Vue 3, Vuetify 3, Vite, Pinia로 옮기고, 기존 Vue 2 화면과 나란히 비교하며 동작을 맞춤','다국어 문구를 실행 중에 불러오도록 분리','전환 뒤 정책 순서를 끌어 옮기면 원래대로 돌아가거나 중복으로 보이던 문제를 찾아 수정','남은 Vue 2 방식의 코드와 설정 이름은 다음 배포에서 따로 정리'],'관리센터와 승인서비스를 Vue 3로 전환하고, 남은 코드까지 정리했습니다.',''),
+ ('제품마다 달랐던 라이선스 호출 통합','화면이 여러 제품의 서버를 직접 호출해, 제품이 늘 때마다 화면에서 챙길 주소와 예외가 함께 늘었습니다.',['라이선스 조회와 발급을 관리센터 백엔드를 거치도록 통일','메뉴를 보여줄지는 화면이 아니라 서버가 판단','요청 실패와 결과를 확인할 수 없는 경우를 나눠 안내','발급 입력 칸은 제품이 내려주는 양식에 맞춰 구성'],'화면에서 제품 서버를 직접 호출하던 코드를 없앴습니다.',''),
+ ('제품 서버 없이 검증하는 발급 테스트','라이선스 발급은 제품 서버와 연결돼 있어, 자동 테스트에서 실제로 발급을 요청하기 어려웠습니다.',['Playwright로 서버 응답을 대신 만들어 발급 화면의 흐름을 검증','준비하지 않은 라이선스 호출은 테스트가 막아, 실제 서버로 요청이 나가지 않게 처리'],'제품 서버에 영향을 주지 않고 97건을 자동으로 검증합니다.','')],links=[]),
+dict(id='noti',name='소프트캠프 Noti 알림 서비스',when='2026.10 - 현재',desc='여러 보안 제품의 알림을 메일과 Teams 같은 채널로 전하는 서비스',stack='Go · Microsoft Graph · Teams 앱',pic='NOTI',
+ res=[('새 연동 대상 추가','개발과 배포','정의 등록'),('첫 연동 대상','','Teams'),('전송·설정 API','','13종')],
+ cases=[('배포 없이 늘리는 알림 채널','알림을 보낼 곳이 늘 때마다 새로 개발하고 배포하면, 고객사가 원하는 메신저에 빠르게 맞추기 어려웠습니다.',['선임이 작성한 설계를 검토하고, 실제 웹훅으로 시험해 정해지지 않은 항목을 정리','HTTP 기반 공통 채널을 만들어, 주소와 형식을 적은 연동 정의만 등록하면 새 대상으로 전송','회사 관리자가 직접 연동을 설정하고, 변경 이력이 남도록 전송·설정 API 13종 개발'],'새 연동 대상을 개발이나 배포 없이 추가할 수 있게 됐고, 1차 개발을 마쳐 개발 환경에 반영했습니다.',''),
+ ('제품이 달라도 같은 모양의 Teams 알림','문서 권한 요청, 결재, 파일 공유처럼 성격이 다른 알림을 Teams에서 보여줘야 했습니다. Teams 알림에는 서식을 넣을 수 없고, 화면으로 넘길 수 있는 값도 1,000바이트로 제한됩니다.',['제품은 서비스 이름, 제목, 메시지만 보내고, 표시 방식은 공통 정의 하나로 관리','알림을 누르면 열리는 화면도 하나로 통일하고, 필요한 값만 주소로 전달','회사마다 다른 값은 Teams 앱 ID 하나로 줄여 설정에 보관'],'시험 환경에서 서로 다른 알림 3종이 같은 형식으로 Teams에 도착하는 것을 확인했습니다.','')],links=[])]
 import screens
 # 핵심 기술: (이름, 왜 썼는지)
 TECH={
+'console':[('Vue 3 전환','지원이 끝난 Vue 2에서 옮겨, 앞으로도 고치기 쉬운 기반을 만들었습니다.'),('API 호출 통합','제품마다 다른 호출을 한곳으로 모아 화면이 챙길 예외를 줄였습니다.'),('Playwright','실제 제품 서버를 건드리지 않고 발급 흐름을 검증합니다.')],
+'noti':[('Go','여러 채널로 알림을 보내는 백엔드를 개발하는 데 썼습니다.'),('HTTP 공통 채널','연동 정의만 등록하면 새 메신저로 보낼 수 있게 합니다.'),('Microsoft Graph','Teams 활동 피드로 개인 알림을 보내는 데 썼습니다.')],
 'hiparking':[('Redis','여러 서버가 같은 메시지를 중복 발송하지 않도록 락을 거는 데 썼습니다.'),('TCP 소켓 통신','공항 차량관제 시스템과 입출차 정보를 주고받는 데 썼습니다.'),('MySQL 검색 최적화','차량번호 뒷자리만으로도 빠르게 찾도록 저장 방식부터 바꿨습니다.')],
 'fount':[('상태 머신','9단계 계좌개설을 중단한 곳부터 이어가도록 단계를 관리합니다.'),('React 렌더링 최적화','실시간으로 바뀌는 금융 데이터에도 화면이 느려지지 않게 합니다.'),('Elastic APM','장애를 고객보다 먼저 알아채고 느린 API를 찾아냅니다.')],
 'hana1q':[('TanStack Query','한 번 받은 데이터를 다시 부르지 않고 화면을 바로 보여줍니다.'),('Next.js 서버 컴포넌트','API 토큰과 계좌번호가 브라우저로 나가지 않게 합니다.'),('Canvas 전자서명','앱 안에서 서명하고, 빈 서명은 제출 전에 걸러냅니다.')]}
@@ -33,16 +45,17 @@ AGAIN='<button type="button" class="again">다시 보기</button>'
 FOUNT='<div class="demo" data-demo="fount"><h3>6단계까지 마치고 나갔다 돌아오면</h3>'+row('old','이전: 처음부터 다시',15,15,15,'단계 진행')+row('new','지금: 이어서',15,9,9,'단계 진행')+f'<p class="cap">계좌개설 9단계 예시. 틈은 나갔다 온 시점</p>{AGAIN}</div>'
 HANA='<div class="demo" data-demo="hana"><h3>페이지를 한 번 열 때 API 호출</h3>'+row('old','이전',15,15,15,'회')+row('new','지금: 캐시 활용',15,6,6,'회')+f'<p class="cap">호출 횟수를 나타낸 그림</p>{AGAIN}</div>'
 # 최근 재직한 회사와 최근 시작한 프로젝트부터
-P.sort(key=lambda p:['fount','hana1q','hiparking'].index(p['id']))
-for p,demo in ((P[0],FOUNT),(P[1],HANA)): p['cases'][0]=(*p['cases'][0][:4],f'<figure>{demo}</figure>')
+P.sort(key=lambda p:['console','noti','fount','hana1q','hiparking'].index(p['id']))
+for p in P:
+    demo={'fount':FOUNT,'hana1q':HANA}.get(p['id'])
+    if demo: p['cases'][0]=(*p['cases'][0][:4],f'<figure>{demo}</figure>')
+NOTE2='<p class="note">업무 내용을 바탕으로 만든 예시 화면입니다. 실제 제품 화면이 아니며 이름과 내용은 가상입니다.</p>'
 NOTE='<p class="note">사례 내용을 바탕으로 재구성한 예시 화면입니다. 이름과 금액은 가상입니다.</p>'
 for p in P:
-    p['note']='' if p['id']=='hiparking' else NOTE
-    p['pic']={'FOUNT':screens.shot(screens.fount),'HANA':screens.shot(screens.hana)}.get(p['pic'],HI)
+    p['note']='' if p['id']=='hiparking' else NOTE2 if p['id'] in ('console','noti') else NOTE
+    p['pic']={'FOUNT':screens.shot(screens.fount),'HANA':screens.shot(screens.hana),'CONSOLE':screens.console,'NOTI':screens.noti}.get(p['pic'],HI)
 def res(p): return '<dl>'+''.join(f'<div><dt>{a}</dt><dd>{b+" → " if b else ""}<b>{c}</b></dd></div>' for a,b,c in p['res'])+'</dl>'
 def work(p): return f'<article class="{p["id"]}"><div class="pic" data-p="{p["id"]}">{p["pic"]}</div>{p["note"]}<div class="meta"><div><h2><a href="#{p["id"]}">{p["name"]}</a></h2><p>{p["desc"]}</p>{names(p)}<p class="s">{p["when"]}<br>{p["stack"]}</p></div>{res(p)}</div><a class="more" href="#{p["id"]}">사례 자세히 보기</a></article>'
-# 현재 회사. 성과와 사례가 정리되면 P에 옮겨 사례 화면을 붙이면 됩니다.
-NOW=f'''<article class="softcamp"><div class="pic">{screens.console}</div><p class="note">업무 내용을 바탕으로 만든 예시 화면입니다. 실제 제품 화면이 아니며 이름과 내용은 가상입니다.</p><div class="meta"><div><h2>소프트캠프 관리센터와 알림</h2><p>문서보안과 제로 트러스트 제품을 만드는 보안 기업</p><p class="s">2025.12 - 현재</p></div><dl class="do"><div><dt>관리센터</dt><dd>관리자가 쓰는 웹 화면 개발</dd></div><div><dt>알림(노티)</dt><dd>필요한 소식을 제때 전하는 기능 개발</dd></div></dl></div></article>'''
 def case(i,p):
     n=P[(i+1)%len(P)]
     c=''.join(f'<section class="case"><h2>{t}</h2><div><h3>문제</h3><p>{q}</p><h3>해결</h3><ul>{"".join(f"<li>{x}</li>" for x in s)}</ul><h3>결과</h3><p class="r">{r}</p></div>{f}</section>' for t,q,s,r,f in p['cases'])
@@ -52,14 +65,14 @@ CSS=open('style.css',encoding='utf-8').read()
 html=f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>권영균 포트폴리오</title>
-<meta name="claude:search" content="개발자 권영균의 개인 포트폴리오 웹사이트. 제목과 소개로 시작해 로보어드바이저, 퇴직연금, 공항 발렛 프로젝트와 현재 맡은 보안 제품 업무를 실제 화면과 움직이는 그림, 이전·이후 수치로 보여주고, 각 프로젝트의 문제, 해결, 결과를 상세 화면에서 읽을 수 있습니다.">
+<meta name="claude:search" content="개발자 권영균의 개인 포트폴리오 웹사이트. 제목과 소개로 시작해 보안 서비스 관리센터, 알림 서비스, 로보어드바이저, 퇴직연금, 공항 발렛 프로젝트를 실제 화면과 움직이는 그림, 이전·이후 수치로 보여주고, 각 프로젝트의 문제, 해결, 결과를 상세 화면에서 읽을 수 있습니다.">
 <meta name="description" content="공감을 코드로 구현하는 개발자 권영균의 포트폴리오">
 <style>
 {CSS}</style></head><body><div class="x">
 <header><a href="#home">권영균</a><nav><a href="#work">Projects</a><a href="https://github.com/MrFabulous00" target="_blank" rel="noopener">GitHub</a><a href="#contact">Email</a></nav></header>
-<main id="home" class="view"><div class="hero"><h1>공감을 코드로 구현하는<br>개발자 권영균입니다</h1><div class="me"><img src="profile.jpg" width="496" height="636" alt="권영균 프로필 사진"><div><p>소비자학을 전공해서, 기능을 만들기 전에 사용자가 어디서 불편해하는지부터 봅니다.</p><p>휴맥스모빌리티에서 인천·김포공항 발렛 서비스를 3년간 풀스택으로 개발하고 운영했습니다. 파운트에서는 하나은행 1Q 퇴직연금과 로보어드바이저 자산관리 서비스의 화면을 만들었습니다. 지금은 보안 기업 소프트캠프에서 관리센터와 알림 기능을 개발합니다.</p></div></div></div>
-<div id="work">{NOW}{''.join(map(work,P))}</div>
-<div class="info"><section><h2>Work History</h2><p><b>소프트캠프</b> <span class="s">2025.12 - 현재</span><br>보안 제품의 관리센터와 알림 기능 개발</p><p><b>파운트(Fount)</b> <span class="s">2024.11 - 2025.12</span><br>로보어드바이저 자산관리 서비스와 하나은행 1Q 퇴직연금 웹뷰 개발</p><p><b>휴맥스모빌리티</b> <span class="s">2021.11 - 2024.11</span><br>인천·김포공항 공식 발렛 서비스 개발. 일일 이용객 300명 → 2,000명 이상</p></section><section><h2>Skills</h2><p><b>Frontend</b> Next.js(React), Nuxt.js(Vue), TypeScript</p><p><b>Backend</b> Node.js, Koa, Sequelize, MySQL</p><p><b>협업</b> Git, Jira, Confluence, Figma</p></section><section><h2>Education & Certificate</h2><p>인하대학교 소비자학과 졸업 (2021.02)</p><p>정보처리기사 (2024.12)</p><p>TOEIC Speaking and Writing IM</p><p>새싹(SeSAC) SW 개발자 모의 멘토링 <span style="white-space:nowrap">(2024.12 -)</span></p></section></div></main>
+<main id="home" class="view"><div class="hero"><h1>공감을 코드로 구현하는<br>개발자 권영균입니다</h1><div class="me"><img src="profile.jpg" width="496" height="636" alt="권영균 프로필 사진"><div><p>소비자학을 전공해서, 기능을 만들기 전에 사용자가 어디서 불편해하는지부터 봅니다.</p><p>휴맥스모빌리티에서 인천·김포공항 발렛 서비스를 3년간 풀스택으로 개발하고 운영했습니다. 파운트에서는 하나은행 1Q 퇴직연금과 로보어드바이저 자산관리 서비스의 화면을 만들었습니다. 지금은 보안 기업 소프트캠프에서 관리센터와 알림 서비스를 개발합니다.</p></div></div></div>
+<div id="work">{''.join(map(work,P))}</div>
+<div class="info"><section><h2>Work History</h2><p><b>소프트캠프</b> <span class="s">2025.12 - 현재</span><br>Security365 관리센터와 Noti 알림 서비스 개발</p><p><b>파운트(Fount)</b> <span class="s">2024.11 - 2025.12</span><br>로보어드바이저 자산관리 서비스와 하나은행 1Q 퇴직연금 웹뷰 개발</p><p><b>휴맥스모빌리티</b> <span class="s">2021.11 - 2024.11</span><br>인천·김포공항 공식 발렛 서비스 개발. 일일 이용객 300명 → 2,000명 이상</p></section><section><h2>Skills</h2><p><b>Frontend</b> Next.js(React), Vue 3, Nuxt.js, TypeScript</p><p><b>Backend</b> Node.js, Koa, Sequelize, MySQL, Go</p><p><b>협업</b> Git, Jira, Confluence, Figma</p></section><section><h2>Education & Certificate</h2><p>인하대학교 소비자학과 졸업 (2021.02)</p><p>정보처리기사 (2024.12)</p><p>TOEIC Speaking and Writing IM</p><p>새싹(SeSAC) SW 개발자 모의 멘토링 <span style="white-space:nowrap">(2024.12 -)</span></p></section></div></main>
 {''.join(case(i,p) for i,p in enumerate(P))}
 <footer id="contact"><a href="mailto:dudrbs10400@gmail.com">dudrbs10400@gmail.com</a><a href="https://github.com/MrFabulous00" target="_blank" rel="noopener">github.com/MrFabulous00</a></footer></div>
 <script>\n{open('main.js',encoding='utf-8').read()}</script></body></html>'''
