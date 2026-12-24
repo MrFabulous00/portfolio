@@ -32,7 +32,9 @@ def row(cls,label,n,on,total,unit): return f'<div class="row {cls}"><p><b>{label
 AGAIN='<button type="button" class="again">다시 보기</button>'
 FOUNT='<div class="demo" data-demo="fount"><h3>6단계까지 마치고 나갔다 돌아오면</h3>'+row('old','이전: 처음부터 다시',15,15,15,'단계 진행')+row('new','지금: 이어서',15,9,9,'단계 진행')+f'<p class="cap">계좌개설 9단계 예시. 틈은 나갔다 온 시점</p>{AGAIN}</div>'
 HANA='<div class="demo" data-demo="hana"><h3>페이지를 한 번 열 때 API 호출</h3>'+row('old','이전',15,15,15,'회')+row('new','지금: 캐시 활용',15,6,6,'회')+f'<p class="cap">호출 횟수를 나타낸 그림</p>{AGAIN}</div>'
-for p,demo in ((P[1],FOUNT),(P[2],HANA)): p['cases'][0]=(*p['cases'][0][:4],f'<figure>{demo}</figure>')
+# 최근 재직한 회사와 최근 시작한 프로젝트부터
+P.sort(key=lambda p:['fount','hana1q','hiparking'].index(p['id']))
+for p,demo in ((P[0],FOUNT),(P[1],HANA)): p['cases'][0]=(*p['cases'][0][:4],f'<figure>{demo}</figure>')
 NOTE='<p class="note">사례 내용을 바탕으로 재구성한 예시 화면입니다. 이름과 금액은 가상입니다.</p>'
 for p in P:
     p['note']='' if p['id']=='hiparking' else NOTE
@@ -48,7 +50,7 @@ CSS=open('style.css',encoding='utf-8').read()
 html=f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>권영균 포트폴리오</title>
-<meta name="claude:search" content="개발자 권영균의 개인 포트폴리오 웹사이트. 제목과 소개로 시작해 공항 발렛, 로보어드바이저, 퇴직연금 프로젝트 3개를 실제 화면과 움직이는 그림, 이전·이후 수치로 보여주고, 각 프로젝트의 문제, 해결, 결과를 상세 화면에서 읽을 수 있습니다.">
+<meta name="claude:search" content="개발자 권영균의 개인 포트폴리오 웹사이트. 제목과 소개로 시작해 로보어드바이저, 퇴직연금, 공항 발렛 프로젝트 3개를 실제 화면과 움직이는 그림, 이전·이후 수치로 보여주고, 각 프로젝트의 문제, 해결, 결과를 상세 화면에서 읽을 수 있습니다.">
 <meta name="description" content="공감을 코드로 구현하는 개발자 권영균의 포트폴리오">
 <style>
 {CSS}</style></head><body><div class="x">
