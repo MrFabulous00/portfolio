@@ -91,11 +91,11 @@ html=f'''<!DOCTYPE html>
 <meta name="description" content="공감을 코드로 구현하는 개발자 권영균의 포트폴리오">
 <style>
 {CSS}</style></head><body><div class="x">
-<header><a href="#home">권영균</a><nav><a href="#work">Projects</a><a href="#ax">AX</a><a href="https://github.com/MrFabulous00" target="_blank" rel="noopener">GitHub</a><a href="#contact">Email</a></nav></header>
+<header><a href="#home">권영균</a><nav><a href="#ax">AX</a><a href="#work">Projects</a><a href="https://github.com/MrFabulous00" target="_blank" rel="noopener">GitHub</a><a href="#contact">Email</a></nav></header>
 <main id="home" class="view"><div class="hero"><h1>공감을 코드로 구현하는<br>개발자 권영균입니다</h1><div class="me"><img src="profile.jpg" width="496" height="636" alt="권영균 프로필 사진"><div><p>소비자학을 전공해서, 기능을 만들기 전에 사용자가 어디서 불편해하는지부터 봅니다.</p><p>휴맥스모빌리티에서 인천·김포공항 발렛 서비스를 3년간 풀스택으로 개발하고 운영했습니다. 파운트에서는 하나은행 1Q 퇴직연금과 로보어드바이저 자산관리 서비스의 화면을 만들었습니다. 지금은 보안 기업 소프트캠프에서 관리센터와 알림 서비스를 개발합니다.</p></div></div></div>
 <ul class="big"><li><a href="#console"><b>217개</b>컴포넌트를 혼자 Vue 3로 <br>전환한 보안 관리센터</a></li><li><a href="#hiparking"><b>2,000명+</b>하루에 이용하는 <br>공항 공식 발렛 서비스</a></li><li><a href="#hana1q"><b>60%</b>줄인 페이지당 API 호출 <br>하나은행 퇴직연금</a></li></ul>
-<div id="work">{''.join(map(work,P))}</div>
 {AXB}
+<div id="work">{''.join(map(work,P))}</div>
 <div class="info"><section><h2>Work History</h2><p><b>소프트캠프</b> <span class="s">2025.12 - 현재</span><br>Security365 관리센터와 Noti 알림 서비스 개발</p><p><b>파운트(Fount)</b> <span class="s">2024.11 - 2025.12</span><br>로보어드바이저 자산관리 서비스와 하나은행 1Q 퇴직연금 웹뷰 개발</p><p><b>휴맥스모빌리티</b> <span class="s">2021.11 - 2024.11</span><br>인천·김포공항 공식 발렛 서비스 개발. 일일 이용객 300명 → 2,000명 이상</p></section><section><h2>Skills</h2><p><b>Frontend</b> Next.js(React), Vue 3, Nuxt.js, TypeScript</p><p><b>Backend</b> Node.js, Koa, Sequelize, MySQL, Go</p><p><b>협업</b> Git, Jira, Confluence, Figma</p></section><section><h2>Education & Certificate</h2><p>인하대학교 소비자학과 졸업 (2021.02)</p><p>정보처리기사 (2024.12)</p><p>TOEIC Speaking and Writing IM</p><p>새싹(SeSAC) SW 개발자 모의 멘토링 <span style="white-space:nowrap">(2024.12 -)</span></p></section></div></main>
 {''.join(case(i,p) for i,p in enumerate(P))}{AXV}
 <footer id="contact"><a href="mailto:dudrbs10400@gmail.com">dudrbs10400@gmail.com</a><a href="https://github.com/MrFabulous00" target="_blank" rel="noopener">github.com/MrFabulous00</a></footer></div>
