@@ -7,12 +7,12 @@ dict(id='hiparking',name='하이파킹 인천·김포공항 공식 발렛 서비
  ('공항 차량관제 시스템 TCP 연동 안정화','연결 끊김을 감지하지 못하고 타임아웃도 없어 데이터가 유실됐고, 복구에 1.5~2시간이 걸렸습니다.',['요청마다 새로 연결하는 방식으로 바꾸고, 연결 10초와 응답 30초 타임아웃 적용','EUC-KR 인코딩과 Buffer 처리를 바로잡아 프로토콜 파싱 오류 해결','모든 전송 이력을 남기고, 최근 24시간의 실패 건을 10초 주기로 자동 재전송'],'TCP 동기화율을 90.5%에서 98.7%로 높였습니다.',''),
  ('차량번호 뒷자리 검색 속도 개선','뒷자리 검색은 인덱스를 쓰지 못해 50만 건을 모두 조회했고, 평균 850ms가 걸렸습니다.',['차량번호를 뒤집어 저장한 컬럼에 인덱스를 만들어, 뒷자리 검색에서도 인덱스를 활용','화면별 검색 조건에 맞춰 상태와 날짜를 묶은 복합 인덱스 설계','대시보드 통계는 서브쿼리 4개를 단일 쿼리로 통합'],'차량번호 검색을 850ms에서 95ms로, 대시보드 조회를 3.5초에서 0.8초로 단축했습니다.','')],
  links=[('김포공항 공식 발렛 서비스','https://gmp.turuvalet.co.kr/',''),('인천공항 주차 대행 서비스 이용객 400% 급증','https://news.heraldcorp.com/view.php?ud=20230821000702','헤럴드경제, 2023.08'),('투루 서비스 황금연휴 사전 예약 및 이용량 증가','https://www.segyebiz.com/newsView/20231013514797?OutUrl=naver','세계비즈, 2023.10'),('하이파킹, 김포국제공항 공식 주차대행 운영 계약','https://www.enewstoday.co.kr/news/articleView.html?idxno=1651018','이뉴스투데이, 2023.04')]),
-dict(id='fount',name='파운트 로보어드바이저 자산관리 웹',when='2025.06 -',desc='투자 성향에 맞춰 포트폴리오를 자동으로 관리해 주는 서비스',stack='Next.js · TypeScript · MUI · SWR · Zustand',pic='FOUNT',
+dict(id='fount',name='파운트 로보어드바이저 자산관리 웹',when='2025.06 - 2025.12',desc='투자 성향에 맞춰 포트폴리오를 자동으로 관리해 주는 서비스',stack='Next.js · TypeScript · MUI · SWR · Zustand',pic='FOUNT',
  res=[('비대면 계좌개설','20분','15분'),('포트폴리오 화면 전환','0.5~1초','0.3초'),('평균 장애 감지','15분','2분')],
  cases=[('중단해도 이어서 하는 비대면 계좌개설','본인 확인부터 역이체 인증까지 평균 20분이 걸리는데, 중간에 이탈하면 처음부터 다시 시작해야 했습니다.',['9단계 절차를 상태 머신으로 관리하고 단계마다 서버에 저장해, 중단한 지점부터 재개하도록 구현','신분증 OCR로 이름·주민번호·주소를 자동 입력해 입력 시간을 3분 단축','비밀번호는 네이티브 앱의 보안 키패드에서 암호화해 전달하고, WebView는 원문에 접근하지 못하도록 분리'],'평균 소요 시간을 20분에서 15분으로 25% 줄였고, 금융감독원 보안 기준을 통과했습니다.',''),
  ('포트폴리오 화면 렌더링 최적화','금융 데이터가 실시간으로 갱신될 때 여러 컴포넌트가 함께 렌더링되어 화면 전환이 0.5~1초 지연됐습니다.',['변경이 적은 배너와 차트 컴포넌트에 React.memo를 적용해 불필요한 리렌더링 차단','큰 화면을 차트·카드·상태 영역으로 나눠 바뀐 부분만 갱신','전역 상태는 전체가 아니라 화면에 필요한 필드만 구독'],'화면 전환을 0.3초로 줄였고, 렌더링 횟수는 40% 감소했습니다.',''),
  ('장애를 먼저 알아채는 모니터링','운영 중 장애가 나도 개발팀이 바로 알 수 없었고, 성능을 개선할 근거 데이터도 없었습니다.',['Elastic APM으로 페이지 로딩과 API 응답 시간, 에러를 수집하고 에러 발생 시 즉시 알림','Firebase Analytics와 커스텀 이벤트로 계좌개설 단계별 이탈 지점 파악'],'평균 장애 감지 시간을 15분에서 2분으로 줄였고, 병목으로 찾은 특정 API의 응답 시간을 40% 개선했습니다.','')],links=[]),
-dict(id='hana1q',name='하나은행 1Q 퇴직연금 로보어드바이저',when='2024.11 -',desc='하나은행 앱 안에서 IRP를 일임 운용해 주는 웹뷰 서비스',stack='Next.js 14 · TypeScript · TanStack Query · Zustand',pic='HANA',
+dict(id='hana1q',name='하나은행 1Q 퇴직연금 로보어드바이저',when='2024.11 - 2025.12',desc='하나은행 앱 안에서 IRP를 일임 운용해 주는 웹뷰 서비스',stack='Next.js 14 · TypeScript · TanStack Query · Zustand',pic='HANA',
  res=[('페이지당 API 호출','15회','6회'),('데이터 표시 시간','1.2초','0.1초'),('금융감독원 보안 심사','','1차 통과')],
  cases=[('캐싱으로 API 호출 60% 줄이기','계좌 조회 페이지를 열 때마다 평균 15개의 API를 호출했고, 뒤로 가기로 돌아와도 1~2초씩 다시 기다려야 했습니다.',['TanStack Query v5로 서버 상태를 관리하고, 데이터 성격에 따라 캐시 시간을 구분(평가금액 60초, 프로필 5분, 투자 리포트 1시간)','서버 컴포넌트에서 가져온 데이터를 클라이언트 캐시에 넣어, 화면을 오가도 즉시 표시','도메인별 커스텀 훅으로 묶어 중복 호출과 반복 코드를 제거'],'페이지당 API 호출을 15회에서 6회로 줄였고, 페이지 전환 시 데이터 표시 시간을 1.2초에서 0.1초로 단축했습니다.',''),
  ('이탈해도 이어지는 비대면 계약','계약이 9단계로 복잡해 중간 이탈이 예상됐고, 전자서명의 법적 효력도 보장해야 했습니다.',['미완료 계약을 서버에 저장하고, 24시간 안에 다시 방문하면 마지막 단계부터 이어 하도록 안내','Canvas 기반 전자서명에 크기와 빈 서명 검증, 미리보기를 추가','약관 PDF를 브라우저에서 바로 보여주고, 전체 내용을 확인한 뒤 동의 버튼을 활성화'],'중단 후 재방문한 사용자의 80%가 이어하기를 선택했고, 이어하기 후 완료율은 90%였습니다.',''),
@@ -41,6 +41,8 @@ for p in P:
     p['pic']={'FOUNT':screens.shot(screens.fount),'HANA':screens.shot(screens.hana)}.get(p['pic'],HI)
 def res(p): return '<dl>'+''.join(f'<div><dt>{a}</dt><dd>{b+" → " if b else ""}<b>{c}</b></dd></div>' for a,b,c in p['res'])+'</dl>'
 def work(p): return f'<article class="{p["id"]}"><div class="pic" data-p="{p["id"]}">{p["pic"]}</div>{p["note"]}<div class="meta"><div><h2><a href="#{p["id"]}">{p["name"]}</a></h2><p>{p["desc"]}</p>{names(p)}<p class="s">{p["when"]}<br>{p["stack"]}</p></div>{res(p)}</div><a class="more" href="#{p["id"]}">사례 자세히 보기</a></article>'
+# 현재 회사. 성과와 사례가 정리되면 P에 옮겨 사례 화면을 붙이면 됩니다.
+NOW=f'''<article class="softcamp"><div class="pic">{screens.console}</div><p class="note">업무 내용을 바탕으로 만든 예시 화면입니다. 실제 제품 화면이 아니며 이름과 내용은 가상입니다.</p><div class="meta"><div><h2>소프트캠프 관리센터와 알림</h2><p>문서보안과 제로 트러스트 제품을 만드는 보안 기업</p><p class="s">2025.12 - 현재</p></div><dl class="do"><div><dt>관리센터</dt><dd>관리자가 쓰는 웹 화면 개발</dd></div><div><dt>알림(노티)</dt><dd>필요한 소식을 제때 전하는 기능 개발</dd></div></dl></div></article>'''
 def case(i,p):
     n=P[(i+1)%len(P)]
     c=''.join(f'<section class="case"><h2>{t}</h2><div><h3>문제</h3><p>{q}</p><h3>해결</h3><ul>{"".join(f"<li>{x}</li>" for x in s)}</ul><h3>결과</h3><p class="r">{r}</p></div>{f}</section>' for t,q,s,r,f in p['cases'])
@@ -50,14 +52,14 @@ CSS=open('style.css',encoding='utf-8').read()
 html=f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>권영균 포트폴리오</title>
-<meta name="claude:search" content="개발자 권영균의 개인 포트폴리오 웹사이트. 제목과 소개로 시작해 로보어드바이저, 퇴직연금, 공항 발렛 프로젝트 3개를 실제 화면과 움직이는 그림, 이전·이후 수치로 보여주고, 각 프로젝트의 문제, 해결, 결과를 상세 화면에서 읽을 수 있습니다.">
+<meta name="claude:search" content="개발자 권영균의 개인 포트폴리오 웹사이트. 제목과 소개로 시작해 로보어드바이저, 퇴직연금, 공항 발렛 프로젝트와 현재 맡은 보안 제품 업무를 실제 화면과 움직이는 그림, 이전·이후 수치로 보여주고, 각 프로젝트의 문제, 해결, 결과를 상세 화면에서 읽을 수 있습니다.">
 <meta name="description" content="공감을 코드로 구현하는 개발자 권영균의 포트폴리오">
 <style>
 {CSS}</style></head><body><div class="x">
 <header><a href="#home">권영균</a><nav><a href="#work">Projects</a><a href="https://github.com/MrFabulous00" target="_blank" rel="noopener">GitHub</a><a href="#contact">Email</a></nav></header>
-<main id="home" class="view"><div class="hero"><h1>공감을 코드로 구현하는<br>개발자 권영균입니다</h1><div class="me"><img src="profile.jpg" width="496" height="636" alt="권영균 프로필 사진"><div><p>소비자학을 전공해서, 기능을 만들기 전에 사용자가 어디서 불편해하는지부터 봅니다.</p><p>휴맥스모빌리티에서 인천·김포공항 발렛 서비스를 3년간 풀스택으로 개발하고 운영했습니다. 지금은 파운트에서 하나은행 1Q 퇴직연금과 로보어드바이저 자산관리 서비스의 화면을 만듭니다.</p></div></div></div>
-<div id="work">{''.join(map(work,P))}</div>
-<div class="info"><section><h2>Work History</h2><p><b>파운트(Fount)</b> <span class="s">2024.11 - 현재</span><br>로보어드바이저 자산관리 서비스와 하나은행 1Q 퇴직연금 웹뷰 개발</p><p><b>휴맥스모빌리티</b> <span class="s">2021.11 - 2024.11</span><br>인천·김포공항 공식 발렛 서비스 개발. 일일 이용객 300명 → 2,000명 이상</p></section><section><h2>Skills</h2><p><b>Frontend</b> Next.js(React), Nuxt.js(Vue), TypeScript</p><p><b>Backend</b> Node.js, Koa, Sequelize, MySQL</p><p><b>협업</b> Git, Jira, Confluence, Figma</p></section><section><h2>Education & Certificate</h2><p>인하대학교 소비자학과 졸업 (2021.02)</p><p>정보처리기사 (2024.12)</p><p>TOEIC Speaking and Writing IM</p><p>새싹(SeSAC) SW 개발자 모의 멘토링 <span style="white-space:nowrap">(2024.12 -)</span></p></section></div></main>
+<main id="home" class="view"><div class="hero"><h1>공감을 코드로 구현하는<br>개발자 권영균입니다</h1><div class="me"><img src="profile.jpg" width="496" height="636" alt="권영균 프로필 사진"><div><p>소비자학을 전공해서, 기능을 만들기 전에 사용자가 어디서 불편해하는지부터 봅니다.</p><p>휴맥스모빌리티에서 인천·김포공항 발렛 서비스를 3년간 풀스택으로 개발하고 운영했습니다. 파운트에서는 하나은행 1Q 퇴직연금과 로보어드바이저 자산관리 서비스의 화면을 만들었습니다. 지금은 보안 기업 소프트캠프에서 관리센터와 알림 기능을 개발합니다.</p></div></div></div>
+<div id="work">{NOW}{''.join(map(work,P))}</div>
+<div class="info"><section><h2>Work History</h2><p><b>소프트캠프</b> <span class="s">2025.12 - 현재</span><br>보안 제품의 관리센터와 알림 기능 개발</p><p><b>파운트(Fount)</b> <span class="s">2024.11 - 2025.12</span><br>로보어드바이저 자산관리 서비스와 하나은행 1Q 퇴직연금 웹뷰 개발</p><p><b>휴맥스모빌리티</b> <span class="s">2021.11 - 2024.11</span><br>인천·김포공항 공식 발렛 서비스 개발. 일일 이용객 300명 → 2,000명 이상</p></section><section><h2>Skills</h2><p><b>Frontend</b> Next.js(React), Nuxt.js(Vue), TypeScript</p><p><b>Backend</b> Node.js, Koa, Sequelize, MySQL</p><p><b>협업</b> Git, Jira, Confluence, Figma</p></section><section><h2>Education & Certificate</h2><p>인하대학교 소비자학과 졸업 (2021.02)</p><p>정보처리기사 (2024.12)</p><p>TOEIC Speaking and Writing IM</p><p>새싹(SeSAC) SW 개발자 모의 멘토링 <span style="white-space:nowrap">(2024.12 -)</span></p></section></div></main>
 {''.join(case(i,p) for i,p in enumerate(P))}
 <footer id="contact"><a href="mailto:dudrbs10400@gmail.com">dudrbs10400@gmail.com</a><a href="https://github.com/MrFabulous00" target="_blank" rel="noopener">github.com/MrFabulous00</a></footer></div>
 <script>\n{open('main.js',encoding='utf-8').read()}</script></body></html>'''

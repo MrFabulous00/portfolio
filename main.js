@@ -32,7 +32,7 @@
   // 그림을 눌러도 사례로 이동
   list.addEventListener('click',e=>{
     const p=e.target.closest('.pic');
-    if(p&&!e.target.closest('button')) location.hash=p.dataset.p;
+    if(p&&p.dataset.p&&!e.target.closest('button')) location.hash=p.dataset.p;
   });
 
   // 이전과 지금의 차이를 한 칸씩 채워 보여주는 그림
