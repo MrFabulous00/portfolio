@@ -1,0 +1,15 @@
+"""파운트·하나은행 화면. 사례 내용을 바탕으로 재구성한 예시이며 이름과 금액은 모두 가상입니다."""
+def bar(t): return f'<div class="st"><b>9:41</b><span></span></div><div class="ab"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>{t}</b></div>'
+def phone(cls,title,body,cta,label,sub=''): return f'<div class="ph {cls}" role="img" aria-label="{label}"><div class="ui" aria-hidden="true">{bar(title)}<div class="bd">{body}</div><div class="ct">{sub}<div class="bt">{cta}</div></div></div></div>'
+def prog(n): return f'<div class="pg"><i style="width:{n/9*100:.1f}%"></i></div><small><b class="k">{n}</b> / 9 단계</small>'
+OK='<svg class="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M7 12.5l3.4 3.4L17 9"/></svg>'
+def alloc(rows): return '<div class="al">'+''.join(f'<i style="flex:{v};opacity:{o}"></i>' for _,v,o in rows)+'</div>'+''.join(f'<div class="li"><span><em style="opacity:{o}"></em>{n}</span><b>{v}%</b></div>' for n,v,o in rows)
+fount=[
+ phone('l','정보 확인','<h5>신분증에서 읽은<br>정보가 맞나요?</h5><div class="id"><div><u></u><u></u><u></u></div><s></s></div><label>이름<p>홍길동</p></label><label>주민등록번호<p>900101-1●●●●●●</p></label><label>주소<p>서울특별시 중구 예시로 10</p></label>','맞아요','신분증 자동 입력 확인 화면 예시'),
+ phone('c','계좌개설',prog(6)+f'<h5>이어서 진행할까요?</h5><p class="g">지난번에 6단계까지 저장했어요.</p><div class="bx"><div class="li"><span>{OK}본인 확인</span><small>완료</small></div><div class="li"><span>{OK}신분증 확인</span><small>완료</small></div><div class="li"><span>{OK}정보 입력</span><small>완료</small></div><div class="li"><span><q></q>역이체 인증</span><small>남음</small></div></div>','이어서 하기','비대면 계좌개설 이어하기 화면 예시','<div class="b2">처음부터 다시</div>'),
+ phone('r','포트폴리오','<small>총 평가금액</small><h4>12,480,000원</h4><p class="k"><b>+387,000원 (3.2%)</b></p><svg class="ch" viewBox="0 0 340 120"><path class="fill" d="M0 96C30 90 45 98 70 84S115 80 140 66s50 6 75-12 45 4 70-18 35-6 55-22V120H0z"/><path class="ln" pathLength="1" d="M0 96C30 90 45 98 70 84S115 80 140 66s50 6 75-12 45 4 70-18 35-6 55-22"/></svg><h6>자산 구성</h6>'+alloc([('주식',45,1),('채권',35,.65),('대체투자',12,.4),('현금',8,.2)]),'추가 투자','로보어드바이저 포트폴리오 화면 예시')]
+hana=[
+ phone('l','약관 확인','<h5>투자일임계약<br>약관을 확인해 주세요</h5><div class="pdf"><b>투자일임계약 약관</b>'+''.join(f'<u style="width:{w}%"></u>' for w in (100,94,98,60,0,100,90,96,100,72,0,97,100,55))+'</div><small>끝까지 읽으면 동의할 수 있어요</small>','동의하고 계속','약관 확인 화면 예시'),
+ phone('c','퇴직연금 IRP','<div class="cd"><small>평가금액</small><h4>28,350,000원</h4><div class="li"><span>납입원금</span><b>27,000,000원</b></div><div class="li"><span>수익률</span><b class="k">+5.0%</b></div></div><h6>로보어드바이저 운용 현황</h6>'+alloc([('해외주식',38,1),('국내채권',30,.65),('해외채권',20,.4),('예금',12,.2)])+'<div class="bx row1"><b>12월 투자 리포트</b><small>보기</small></div>','운용 내역 보기','IRP 계좌 현황 화면 예시'),
+ phone('r','전자서명',prog(8)+'<h5>아래 칸에<br>서명해 주세요</h5><div class="sg"><svg viewBox="0 0 300 170"><path pathLength="1" d="M40 108C62 60 88 34 98 44S70 122 84 124s34-52 46-50-14 44-2 46 26-40 38-38-10 36 4 36 24-34 36-32-6 32 8 30 30-22 48-30M60 142c60-12 130-16 196-14"/></svg></div><p class="g">이름이 잘 보이게 적어 주세요.</p>','서명 완료','전자서명 화면 예시','<div class="b2">다시 쓰기</div>')]
+def shot(p): return '<div class="shot apps">'+''.join(p)+'</div>'
