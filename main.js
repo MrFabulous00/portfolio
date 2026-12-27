@@ -41,12 +41,10 @@
   const play=box=>{
     const set=(row,on,n)=>{row.querySelectorAll('i').forEach((x,i)=>x.classList.toggle('on',i<on));row.querySelector('.n').textContent=n;};
     const a=box.querySelector('.old'), b=box.querySelector('.new');
-    const frames=box.dataset.demo==='fount'
-      ? k=>{ // 6단계 뒤 잠시 나갔다가 돌아옴
-          const m=k<=6?k:Math.max(6,k-3);
-          set(a,m,m);set(b,Math.min(m,9),Math.min(m,9));
-          return m<15;}
-      : k=>{set(a,k,k);set(b,Math.min(k,6),Math.min(k,6));return k<15;};
+    const frames=k=>{ // 6단계 뒤 잠시 나갔다가 돌아옴
+      const m=k<=6?k:Math.max(6,k-3);
+      set(a,m,m);set(b,Math.min(m,9),Math.min(m,9));
+      return m<15;};
     clearInterval(timers.get(box));
     let k=0; frames(0);
     timers.set(box,setInterval(()=>{if(!frames(++k)) clearInterval(timers.get(box));},190));
