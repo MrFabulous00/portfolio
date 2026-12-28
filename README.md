@@ -11,4 +11,4 @@
 - `style.css`: 색, 글꼴, 배치
 - `main.js`: 화면 이동과 움직임
 
-글꼴은 IBM Plex Sans KR이며 라이선스는 `plex-LICENSE.txt`에 있습니다.
+글꼴은 Wanted Sans이며 라이선스는 `wanted-LICENSE.txt`에 있습니다. 자주 쓰는 한글 2,350자만 담아 용량을 줄였으므로, 드문 글자는 기본 글꼴로 보입니다.
