@@ -17,10 +17,10 @@ dict(id='hana1q',name='하나은행 1Q 퇴직연금 로보어드바이저',when=
  ('구형 아이폰에서도 열리는 금융 서비스','은행 고객은 오래된 휴대폰도 사용합니다. 최신 문법으로 작성한 코드를 그대로 배포하면 구형 아이폰에서 화면이 열리지 않을 수 있었습니다.',['Babel과 폴리필을 적용해 지원 범위를 iOS 12까지 확대','빌드 변환에서 빠져 있던 데이터 조회, 차트, PDF 라이브러리도 함께 변환','약관과 계약서 PDF는 구형 브라우저용 버전으로 교체해 앱 안에서 바로 표시'],'2018년에 출시된 iOS 12에서도 이용할 수 있도록 지원 범위를 넓혔습니다.','')],links=[])]
 
 P+=[
-dict(id='console',name='소프트캠프 Security365 관리센터',when='2025.12 - 현재',desc='기업 관리자가 보안 서비스의 사용자, 권한, 라이선스를 관리하는 웹 콘솔',stack='Vue 3 · Vite · Pinia · Vuetify 3 · Playwright',pic='CONSOLE',
- cases=[('쓰던 화면 그대로 옮긴 Vue 3 마이그레이션','지원이 종료된 Vue 2 기반 서비스였습니다. 페이지 26개, 컴포넌트 217개를 전환하면서도 관리자가 쓰던 화면과 동작은 그대로 유지해야 했습니다.',['컴포넌트 217개를 단독으로 Vue 3, Vuetify 3, Vite, Pinia 기반으로 전환하고, 기존 Vue 2 화면과 나란히 비교하며 동작을 맞춤','전환 후 첫 화면에서 받는 파일을 정리해 JavaScript를 41% 줄이고, 318KB 크기의 아이콘 폰트를 제거','다국어 문구를 분리해 런타임에 불러오도록 변경','전환 후 정책 순서를 드래그로 바꾸면 원래대로 돌아가거나 중복 표시되던 문제를 찾아 수정','남은 Vue 2 방식의 코드와 설정 이름은 다음 배포로 나눠 정리'],'컴포넌트 217개를 단독으로 Vue 3로 전환하고, 첫 화면 JavaScript 용량을 41% 줄였습니다.',''),
+dict(id='console',name='소프트캠프 Security365 관리센터',when='2025.12 - 현재',desc='소프트캠프의 모든 보안 제품을 한곳에서 관리하는 통합 관리 사이트',stack='Vue 3 · Vite · Pinia · Vuetify 3 · Playwright',pic='CONSOLE',
+ cases=[('쓰던 화면 그대로 옮긴 Vue 3 마이그레이션','모든 제품의 관리가 모이는 사이트인데, 지원이 종료된 Vue 2에 머물러 있었습니다. 페이지 26개, 컴포넌트 217개를 전환하면서도 관리자가 쓰던 화면과 동작은 그대로 유지해야 했습니다.',['컴포넌트 217개를 단독으로 Vue 3, Vuetify 3, Vite, Pinia 기반으로 전환하고, 기존 Vue 2 화면과 나란히 비교하며 동작을 맞춤','전환 후 첫 화면에서 받는 파일을 정리해 JavaScript를 41% 줄이고, 318KB 크기의 아이콘 폰트를 제거','다국어 문구를 분리해 런타임에 불러오도록 변경','전환 후 정책 순서를 드래그로 바꾸면 원래대로 돌아가거나 중복 표시되던 문제를 찾아 수정','남은 Vue 2 방식의 코드와 설정 이름은 다음 배포로 나눠 정리'],'컴포넌트 217개를 단독으로 Vue 3로 전환하고, 첫 화면 JavaScript 용량을 41% 줄였습니다.',''),
  ('오류도 로그도 없이 멈추던 화면 해결','Vue 3 전환 후 가끔 흰 화면에서 멈추는 문제가 생겼습니다. 오류도 로그도 남지 않아 원인을 찾기 어려웠습니다.',['동료가 짚어 준 의심 지점 4곳의 원인이 모두 응답이 없을 때의 처리 누락임을 확인','앱 시작, 화면 전환, API 요청에 타임아웃을 적용해 응답이 없어도 화면이 멈추지 않게 수정','저장된 데이터가 손상되면 해당 항목만 지우고 로그인은 유지'],'의심 지점 4곳의 공통 원인을 찾아 2026년 9월 버전에서 해결했습니다.',''),
- ('라이선스 호출 통합과 발급 테스트 자동화','화면이 여러 제품의 서버를 직접 호출해, 제품이 늘 때마다 관리할 주소와 예외 처리도 늘었습니다. 요청이 실제 발급으로 이어져 테스트를 자동화하기도 어려웠습니다.',['라이선스 조회와 발급을 관리센터 백엔드를 거치도록 통일','요청이 실패한 경우와 결과를 확인할 수 없는 경우를 구분해 안내','Playwright로 서버 응답을 모킹하고, 정의하지 않은 호출은 차단해 실제 서버로 요청이 나가지 않게 처리'],'제품 서버를 직접 호출하던 코드를 제거하고, 발급 시나리오 97건을 자동으로 검증합니다.','')],links=[]),
+ ('라이선스 호출 통합과 발급 테스트 자동화','모든 제품의 라이선스를 한곳에서 다루지만, 정작 화면은 제품마다 다른 서버를 직접 호출했습니다. 제품이 늘 때마다 관리할 주소와 예외 처리도 늘었습니다. 요청이 실제 발급으로 이어져 테스트를 자동화하기도 어려웠습니다.',['제품 4종의 라이선스 조회와 발급을 관리센터 백엔드를 거치도록 통일','요청이 실패한 경우와 결과를 확인할 수 없는 경우를 구분해 안내','Playwright로 서버 응답을 모킹하고, 정의하지 않은 호출은 차단해 실제 서버로 요청이 나가지 않게 처리'],'제품 서버를 직접 호출하던 코드를 제거하고, 발급 시나리오 97건을 자동으로 검증합니다.','')],links=[]),
 dict(id='noti',name='소프트캠프 Noti 알림 서비스',when='2026.10 - 현재',desc='보안 제품의 알림을 실시간 푸시, 메일, Teams로 전달하는 서비스',stack='Go · WebSocket · RabbitMQ · Kubernetes · Microsoft Graph',pic='NOTI',
  cases=[('동시 2만 접속을 견디는 실시간 알림','사용자가 하루 종일 접속해 있는 서비스라, 접속이 몰리거나 일부 서버가 멈춰도 알림이 끊기지 않아야 했습니다.',['Go WebSocket 서버와 RabbitMQ로, 어느 서버에 접속해도 알림을 받는 구조를 팀에서 구성','팀에서 2만 세션 부하 테스트와 장애 테스트를 반복하며 메모리와 전송량 한도를 조정','운영 전환을 맡아 오토스케일링 조건, 경보 24개, 배포 자료를 점검하고 개발 환경과 다른 점을 정리'],'목표였던 동시 2만 접속을 부하 테스트로 확인하고, 운영에 필요한 구성 자료를 전달했습니다.',''),
  ('우회 기법 12가지로 검증한 알림 전송','외부 메신저로 알림을 보내다 보면 요청이 사내망으로 향하거나(SSRF), 응답이 늦을 때 같은 알림이 여러 번 전송될 수 있습니다. 설계 초안에는 이런 경우의 처리 기준이 없었습니다.',['운영과 같은 CPU 한도(0.7코어)에서 응답 없는 요청 3,000건이 쌓여 있어도 다른 요청의 95%가 1.6ms 안에 처리되는 것을 확인','주소 차단 방식 3가지를 우회 기법 12가지로 테스트해, 모두 막아낸 방식을 제안','이미 전달된 요청을 재전송하지 않으면, 같은 알림의 전송 횟수가 3번에서 1번으로 줄어드는 것을 확인'],'테스트 결과를 근거로 전송 방식을 제안했고, 사내망 호출 차단을 1차 개발에 반영했습니다.',''),
@@ -45,6 +45,9 @@ TECH={
 'hiparking':[('Redis','여러 인스턴스가 메시지를 중복 발송하지 않도록 분산 락을 걸었습니다.'),('TCP 소켓 통신','공항 차량관제 시스템과 입출차 정보를 주고받는 데 사용했습니다.'),('MySQL 검색 최적화','차량번호 뒷자리만으로 빠르게 찾도록 저장 방식부터 바꿨습니다.')],
 'fount':[('상태 머신','계좌개설 9단계의 진행 상태를 관리해, 중단한 단계부터 재개하게 했습니다.'),('React 렌더링 최적화','금융 데이터가 실시간으로 바뀌어도 화면이 느려지지 않게 했습니다.'),('Elastic APM','장애를 고객보다 먼저 감지하고 느린 API를 찾아냈습니다.')],
 'hana1q':[('웹뷰 연동','은행 앱의 뒤로가기, 로그인, 창 닫기 기능을 웹 화면과 연결했습니다.'),('Next.js 서버 컴포넌트','계약과 자산 정보를 서버에서 모아 화면에 전달했습니다.'),('Babel과 폴리필','iOS 12를 쓰는 고객도 같은 서비스를 이용할 수 있게 했습니다.')]}
+# 서비스가 하는 일: 이름만으로 알기 어려운 프로젝트에만 핵심 기술 앞에 보여 줌
+ABOUT={'console':('관리센터에서 하는 일',[('제품','회사가 쓰는 보안 제품의 현황을 첫 화면에서 확인하고, 제품별 라이선스를 발급합니다.'),('사용자와 그룹','직원 계정과 부서를 등록하고, 누가 어떤 권한을 갖는지 정합니다.'),('정책과 로그','보안 정책의 적용 순서를 정하고, 관리 기록을 조회합니다.')])}
+def about(p): return f'<section class="tech"><h2>{ABOUT[p["id"]][0]}</h2><dl>'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in ABOUT[p['id']][1])+'</dl></section>' if p['id'] in ABOUT else ''
 def tech(p): return '<section class="tech"><h2>핵심 기술</h2><dl>'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in TECH[p['id']])+'</dl></section>'
 # 파운트, 하나은행의 실제 캡처가 준비되면 screens.shot(...)을 이미지로 바꾸면 됩니다.
 HI='<div class="shot"><div class="pc"><img src="hiparking-pc.jpg" width="1920" height="1200" alt="김포공항 공식 주차대행 사이트의 PC 첫 화면"></div><div class="ph"><img src="hiparking-mobile.jpg" width="780" height="3700" alt="휴대폰 예약 화면"></div></div>'
@@ -74,7 +77,7 @@ def case(i,p):
     n=P[(i+1)%len(P)]
     c=''.join(f'<section class="case" id="{p["id"]}-{k}"><div class="side"><div><h2>{t}</h2>{stat(p,k)}</div></div>{body(q,s,r)}{f}</section>' for k,(t,q,s,r,f) in enumerate(p['cases']))
     l='<section class="case"><h2>서비스 링크와 관련 기사</h2><ul class="do">'+''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a>{" ("+w+")" if w else ""}</li>' for t,u,w in p['links'])+'</ul></section>' if p['links'] else ''
-    return f'<main id="{p["id"]}" class="view {p["id"]}" hidden><div class="top"><div class="wrap"><a class="more" href="#work">← 프로젝트 목록</a><div><h1>{p["name"]}</h1><p>{p["desc"]}</p><p class="s">{p["when"]}<br>{p["stack"]}</p></div>{toc(p)}</div></div><div class="wrap"><div class="pic">{p["pic"]}</div>{p["note"]}{tech(p)}{c}{l}<a class="next" href="#{n["id"]}"><span>다음 프로젝트</span>{n["name"]} →</a></div></main>'
+    return f'<main id="{p["id"]}" class="view {p["id"]}" hidden><div class="top"><div class="wrap"><a class="more" href="#work">← 프로젝트 목록</a><div><h1>{p["name"]}</h1><p>{p["desc"]}</p><p class="s">{p["when"]}<br>{p["stack"]}</p></div>{toc(p)}</div></div><div class="wrap"><div class="pic">{p["pic"]}</div>{p["note"]}{about(p)}{tech(p)}{c}{l}<a class="next" href="#{n["id"]}"><span>다음 프로젝트</span>{n["name"]} →</a></div></main>'
 # AX: 프로젝트와 별개로, AI와 자동화로 일하는 방식을 바꾼 일. AXI는 첫 화면과 차례에 쓰는 (제목, 수치, 설명)
 AXT='개발 과정에 넣은 AI'
 AXP='전사 AI TFT 1기로 활동했습니다. 테스트 실패를 고치는 봇을 만들어 실제 빌드에 썼고, 개인 프로젝트로 회사가 쓴 AI 비용의 효과를 보여 주는 서비스 airoi를 개발하고 있습니다.'
@@ -104,11 +107,11 @@ html=f'''<!DOCTYPE html>
 <style>
 {CSS}</style></head><body>
 <header class="nav"><div class="wrap"><a class="me" href="#home">권영균</a><nav><a href="#ax">AX</a><a href="#work">프로젝트</a><a href="#career">이력</a><a href="#contact">연락처</a></nav></div></header>
-<main id="home" class="view"><div class="hero"><div class="wrap"><div class="say"><h1>공감을 코드로 구현하는<br>개발자 권영균입니다</h1><p>소비자학을 전공해서, 기능을 만들기 전에 사용자가 어디서 불편을 느끼는지부터 살핍니다. 공항 발렛과 로보어드바이저 서비스를 거쳐, 지금은 보안 기업 소프트캠프에서 관리센터와 알림 서비스를 개발합니다.</p><div class="go2"><a class="btn" href="mailto:dudrbs10400@gmail.com">이메일 보내기</a><a href="https://github.com/MrFabulous00" target="_blank" rel="noopener">GitHub</a></div></div><div class="face"><img src="profile.jpg" width="496" height="636" alt="권영균 프로필 사진"></div></div></div>
+<main id="home" class="view"><div class="hero"><div class="wrap"><div class="say"><h1>공감을 코드로 구현하는<br>개발자 권영균입니다</h1><p>소비자학을 전공해서, 기능을 만들기 전에 사용자가 어디서 불편을 느끼는지부터 살핍니다. 공항 발렛과 로보어드바이저 서비스를 거쳐, 지금은 보안 기업 소프트캠프에서 전 제품을 통합 관리하는 관리센터와 알림 서비스를 개발합니다.</p><div class="go2"><a class="btn" href="mailto:dudrbs10400@gmail.com">이메일 보내기</a><a href="https://github.com/MrFabulous00" target="_blank" rel="noopener">GitHub</a></div></div><div class="face"><img src="profile.jpg" width="496" height="636" alt="권영균 프로필 사진"></div></div></div>
 <ul class="idx wrap" aria-label="프로젝트와 대표 성과">{''.join(map(idx,P))}</ul>
 {AXB}
 <section class="works wrap"><h2>프로젝트</h2><div id="work">{''.join(map(work,P))}</div><p class="note">하이파킹은 실제 서비스 화면입니다. 나머지는 업무 내용을 바탕으로 만든 예시 화면이며 이름, 금액, 내용은 가상입니다.</p></section>
-<div class="info wrap" id="career"><h2>이력</h2><ul><li><span>2025.12 - 현재</span><div><b>소프트캠프</b><br>Security365 관리센터와 Noti 알림 서비스 개발</div></li><li><span>2024.11 - 2025.12</span><div><b>파운트(Fount)</b><br>로보어드바이저 자산관리 서비스와 하나은행 1Q 퇴직연금 웹뷰 개발</div></li><li><span>2021.11 - 2024.11</span><div><b>휴맥스모빌리티</b><br>인천·김포공항 공식 발렛 서비스를 풀스택으로 개발하고 운영. 일일 이용객 300명 → 2,000명 이상</div></li></ul>
+<div class="info wrap" id="career"><h2>이력</h2><ul><li><span>2025.12 - 현재</span><div><b>소프트캠프</b><br>전 제품을 통합 관리하는 Security365 관리센터와 Noti 알림 서비스 개발</div></li><li><span>2024.11 - 2025.12</span><div><b>파운트(Fount)</b><br>로보어드바이저 자산관리 서비스와 하나은행 1Q 퇴직연금 웹뷰 개발</div></li><li><span>2021.11 - 2024.11</span><div><b>휴맥스모빌리티</b><br>인천·김포공항 공식 발렛 서비스를 풀스택으로 개발하고 운영. 일일 이용객 300명 → 2,000명 이상</div></li></ul>
 <h2>기술</h2><ul><li><span>Frontend</span><div>Next.js(React), Vue 3, Nuxt.js, TypeScript</div></li><li><span>Backend</span><div>Node.js, Koa, Sequelize, MySQL, Go</div></li></ul>
 <h2>학력, 자격, 활동</h2><ul><li><span>2021.02</span><div>인하대학교 소비자학과 졸업</div></li><li><span>2024.12</span><div>정보처리기사</div></li><li><span>2024.12 -</span><div>새싹(SeSAC) SW 개발자 모의 멘토링</div></li><li><span>어학</span><div>TOEIC Speaking and Writing IM</div></li></ul></div></main>
 {''.join(case(i,p) for i,p in enumerate(P))}{AXV}
