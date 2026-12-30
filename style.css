@@ -123,3 +123,11 @@ figure{grid-column:1/-1;margin-top:20px}.scroll{overflow-x:auto}
 .info li{grid-template-columns:minmax(0,1fr)}.axb li b{font-size:26px}.demo{padding:24px 20px 20px;min-height:340px}.again{right:12px;bottom:10px}.scroll img{width:760px;max-width:none}.top .wrap{gap:20px}}
 @media(max-width:760px){.msgs{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px}.msg{padding:16px 18px}.flow{grid-template-columns:minmax(0,1fr);gap:12px}.log table,.log tbody,.log tr,.log td,.log th{display:block}.log thead{display:none}.log tr{border-bottom:1px solid var(--line);padding:12px 0}.log tbody th,.log td{border:0;padding:2px 0}}
 .toc b{white-space:nowrap;flex:none}.toc span{min-width:0}
+
+/* E2E 사례 그림 */
+.run{display:grid;grid-template-columns:1fr 1.75fr;gap:44px;align-items:center;padding:40px;border-radius:12px;background:var(--field)}
+.run ol{counter-reset:s}.run li{position:relative;padding:0 0 28px 44px}.run li:last-child{padding-bottom:0}.run li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:var(--on);color:#fff;font:600 15px/28px Wanted,sans-serif;text-align:center}.run li:not(:last-child):after{content:"";position:absolute;left:13px;top:36px;bottom:5px;width:2px;background:#c4c7c5}
+.run li b{font-weight:600}.run li p{font-size:var(--t1);color:var(--mute)}
+.scr{container-type:inline-size;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 16px 40px #14171c1f}.scr .con{font-size:calc(100cqw/800*16)}.scr nav{width:10.5em}.scr .mn{padding-bottom:2.2em}.scr .bn{white-space:nowrap}.scr .hit td{background:var(--bg);font-weight:600}
+.why{margin-top:36px}.why>div{display:grid;grid-template-columns:1fr 1.75fr;gap:44px}.why dt{font-size:var(--t1);color:var(--mute)}.why dl>div+div{margin-top:20px}.why dd{font-size:44px;line-height:1.2;letter-spacing:-.035em;font-weight:700}.why .on dd{color:var(--on)}
+@media(max-width:760px){.run{grid-template-columns:minmax(0,1fr);gap:28px;padding:24px 20px}.scr .con{font-size:calc(100cqw/430*16)}.scr nav{display:none!important}.why>div{grid-template-columns:minmax(0,1fr);gap:20px}.why dl{display:grid;grid-template-columns:1fr 1.3fr;gap:16px}.why dl>div+div{margin:0}.why dd{font-size:36px}}
