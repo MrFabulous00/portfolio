@@ -60,6 +60,7 @@ figure{grid-column:1/-1;margin-top:20px}.scroll{overflow-x:auto}
 .msg{background:#fff;border-radius:8px;padding:20px 24px 22px}.msg .s{font-size:var(--t1)}.msg h3{margin:2px 0 8px}.msg h3:before{content:"";display:inline-block;width:10px;height:10px;margin-right:9px;border-radius:50%;background:#b3261e}.msg.good h3:before{background:#1b7f4b}.msg p+p{margin-top:6px}
 .wide h3,.tools h3{font-size:var(--t3);line-height:1.4;letter-spacing:-.02em;color:var(--ink);margin:0 0 14px}
 .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 28px}.flow b{display:block;font-weight:600}.flow li{color:var(--mute);font-size:var(--t1)}.flow b{font-size:var(--t2);color:var(--on)}
+.case figure .note{margin-top:12px}
 .log table{width:100%;border-collapse:collapse}.log th,.log td{text-align:left;vertical-align:top;padding:13px 24px 13px 0;border-bottom:1px solid var(--line);font-weight:400}.log thead th{color:var(--mute);font-size:var(--t1);padding-top:0}.log tbody th,.log td b{font-weight:600}
 .tools{display:grid;gap:28px}.tools h3{margin-bottom:4px}.case .tools h3{font-size:var(--t3);color:var(--ink);margin:0 0 4px;line-height:1.4}.case .wide h3{font-size:var(--t3);color:var(--ink);margin:0 0 14px}
 /* 화면 그림의 틀 */
@@ -122,3 +123,4 @@ figure{grid-column:1/-1;margin-top:20px}.scroll{overflow-x:auto}
 .view:not(#home) .shot{aspect-ratio:4/3}.pc{left:5%;top:10%;width:80%}.ph{right:6%;top:24%;width:31%}.view:not(#home) .apps .ph{width:40%}.view:not(#home) .apps .c{left:8%;top:9%}.view:not(#home) .apps .r{left:52%;top:19%}
 .info li{grid-template-columns:minmax(0,1fr)}.axb li b{font-size:26px}.demo{padding:24px 20px 20px;min-height:340px}.again{right:12px;bottom:10px}.scroll img{width:760px;max-width:none}.top .wrap{gap:20px}}
 @media(max-width:760px){.msgs{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px}.msg{padding:16px 18px}.flow{grid-template-columns:minmax(0,1fr);gap:12px}.log table,.log tbody,.log tr,.log td,.log th{display:block}.log thead{display:none}.log tr{border-bottom:1px solid var(--line);padding:12px 0}.log tbody th,.log td{border:0;padding:2px 0}}
+.toc b{white-space:nowrap;flex:none}.toc span{min-width:0}
