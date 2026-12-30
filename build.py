@@ -72,7 +72,7 @@ def toc(p): return '<ol class="toc">'+''.join(f'<li><button type="button" data-g
 def body(q,s,r): return f'<div><h3>문제</h3><p>{q}</p><h3>해결</h3><ul class="do">{"".join(f"<li>{x}</li>" for x in s)}</ul><h3>결과</h3><p class="r">{r}</p></div>'
 def case(i,p):
     n=P[(i+1)%len(P)]
-    c=''.join(f'<section class="case" id="{p["id"]}-{k}"><div class="side"><h2>{t}</h2>{stat(p,k)}</div>{body(q,s,r)}{f}</section>' for k,(t,q,s,r,f) in enumerate(p['cases']))
+    c=''.join(f'<section class="case" id="{p["id"]}-{k}"><div class="side"><div><h2>{t}</h2>{stat(p,k)}</div></div>{body(q,s,r)}{f}</section>' for k,(t,q,s,r,f) in enumerate(p['cases']))
     l='<section class="case"><h2>서비스 링크와 관련 기사</h2><ul class="do">'+''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a>{" ("+w+")" if w else ""}</li>' for t,u,w in p['links'])+'</ul></section>' if p['links'] else ''
     return f'<main id="{p["id"]}" class="view {p["id"]}" hidden><div class="top"><div class="wrap"><a class="more" href="#work">← 프로젝트 목록</a><div><h1>{p["name"]}</h1><p>{p["desc"]}</p><p class="s">{p["when"]}<br>{p["stack"]}</p></div>{toc(p)}</div></div><div class="wrap"><div class="pic">{p["pic"]}</div>{p["note"]}{tech(p)}{c}{l}<a class="next" href="#{n["id"]}"><span>다음 프로젝트</span>{n["name"]} →</a></div></main>'
 # AX: 프로젝트와 별개로, AI와 자동화로 일하는 방식을 바꾼 일. AXI는 첫 화면과 차례에 쓰는 (제목, 수치, 설명)
@@ -81,7 +81,7 @@ AXP='전사 AI TFT 1기로 활동했습니다. 테스트 실패를 고치는 봇
 BOT=[('감지','10분마다 Jenkins를 확인해 새로 실패한 빌드만 고름'),('분석','같은 폴더의 다른 테스트와 비교하고, 원인을 두 번 따로 분석해 교차 확인'),('판단','테스트 코드 문제인지, 사람이 봐야 할 문제인지 구분'),('수정','고쳐서 커밋하고 빌드를 다시 실행'),('보고','통과한 빌드와 커밋을 Teams로 알림')]
 LOG=[('화면 테스트 2건','화면이 다 뜨기 전에 누르고, 닫히지 않은 다른 창까지 함께 기다림','첫 수정으로 통과'),('백업 복원 테스트 1건','복원할 항목이 화면에 나오기 전에 버튼을 찾음','두 번째 수정에서 통과'),('로그인 실패로 149건 건너뜀','실행 환경에 계정 설정이 빠짐','고치지 않고 담당자에게 알림')]
 MSG='<div class="msgs"><div class="msg bad"><p class="s">8월 28일 15:46</p><h3>실패 감지, 자동 수정 진행 중</h3><p>134개 통과, 2개 실패</p><p><b>원인</b> 설정 화면이 뜨기 전에 스위치를 누름. 앱 오류가 아니라 테스트의 대기 시점 문제</p><p><b>수정</b> 같은 폴더의 다른 테스트처럼, 화면이 보인 뒤에 누르도록 변경</p></div><div class="msg good"><p class="s">8월 28일 17:15</p><h3>수정 완료</h3><p>다시 실행한 빌드 성공</p><p>고친 테스트 2개, 첫 번째 시도</p></div></div><p class="note">실제 Teams 알림의 내용을 줄여 다시 그린 예시입니다.</p>'
-def sec(k,t,n,d,q,l,e,extra=''): return f'<section class="case" id="ax-{k}"><div class="side"><h2>{t}</h2><p class="stat"><b>{n}</b><br>{d}</p></div>{body(q,l,e)}{extra}</section>'
+def sec(k,t,n,d,q,l,e,extra=''): return f'<section class="case" id="ax-{k}"><div class="side"><div><h2>{t}</h2><p class="stat"><b>{n}</b><br>{d}</p></div></div>{body(q,l,e)}{extra}</section>'
 FLOW='<figure class="wide"><h3>봇이 일하는 순서</h3><ol class="flow">'+''.join(f'<li><b>{x}</b>{y}</li>' for x,y in BOT)+'</ol></figure>'
 TAB='<figure class="wide"><h3>실제로 처리한 실패</h3><div class="log"><table><thead><tr><th>실패</th><th>봇이 찾은 원인</th><th>처리 결과</th></tr></thead><tbody>'+''.join(f'<tr><th>{x}</th><td>{y}</td><td><b>{z}</b></td></tr>' for x,y,z in LOG)+'</tbody></table></div></figure>'
 C1=sec(0,'실패한 테스트를 스스로 고치는 봇','89분','테스트 2건의 실패를 알린 뒤, 사람 손 없이 고쳐 빌드가 통과하기까지','자동 테스트 150여 건 중 하나라도 실패하면, 결과 화면을 열어 원인을 찾고 테스트를 고친 뒤 빌드를 다시 돌려야 했습니다.',['처음에는 원인과 수정안을 알리고, 담당자가 수락해야만 고치도록 설계','실제 실패로 확인한 뒤, 테스트 코드 문제는 수락 없이 바로 고치도록 범위를 넓힘','비밀번호나 빌드 설정이 필요한 문제는 고치지 않고 사람에게 넘김'],'테스트 3건을 고쳐 모두 통과시켰습니다. 149건이 한꺼번에 실행되지 않은 날에는 실행 환경의 설정 누락을 찾아내고, 코드는 건드리지 않았습니다.',FLOW+TAB)
